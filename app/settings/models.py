@@ -1,63 +1,111 @@
 from django.db import models
+from django.core.validators import MinValueValidator, MaxValueValidator
 
-class Category(models.Model):
-    name = models.CharField(
-        max_length=155,
-        verbose_name="Название"
+class Task(models.Model):
+    title = models.CharField(max_length=150)
+    description = models.TextField()
+    is_completed = models.BooleanField(default=False)
+   
+    priority = models.IntegerField(
+        validators=[MinValueValidator(1), MaxValueValidator(5)]
     )
-    image = models.ImageField(
-        upload_to="category",
-        verbose_name="Фото"
-    )
-
-    def __str__(self):
-        return self.name
-    
-    class Meta:
-        verbose_name = "Категория"
-        verbose_name = "Категорий"
-
-class Product(models.Model):
-    name = models.CharField(
-        max_length=155,
-        verbose_name="Название"
-    )
-    description = models.TextField(
-        verbose_name="Описание"
-    )
-    category = models.ForeignKey(
-        Category, 
-        on_delete=models.CASCADE,
-        related_name="product_category",
-        verbose_name="Категория товара"
-    )
-    created_at = models.DateTimeField(
-        auto_now_add=True,
-        verbose_name="Дата создание"
-    )
-    price = models.IntegerField(
-        verbose_name="Цена"
-    )
+    deadline = models.DateField()
+    created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.name
+        return self.title
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# from django.db import models
+
+# class Category(models.Model):
+#     name = models.CharField(
+#         max_length=155,
+#         verbose_name="Название"
+#     )
+#     image = models.ImageField(
+#         upload_to="category",
+#         verbose_name="Фото"
+#     )
+
+#     def __str__(self):
+#         return self.name
     
-    class Meta:
-        verbose_name = "Продукт"
-        verbose_name_plural = "Продукты"
+#     class Meta:
+#         verbose_name = "Категория"
+#         verbose_name = "Категорий"
 
-class ProductImage(models.Model):
-    image = models.ImageField(
-        upload_to="product",
-        verbose_name="Фото продукта"
-    )
-    product = models.ForeignKey(
-        Product,
-        on_delete=models.CASCADE,
-        related_name="product_image",
-        verbose_name="Изображение продукта"
-    )
+# class Product(models.Model):
+#     name = models.CharField(
+#         max_length=155,
+#         verbose_name="Название"
+#     )
+#     description = models.TextField(
+#         verbose_name="Описание"
+#     )
+#     category = models.ForeignKey(
+#         Category, 
+#         on_delete=models.CASCADE,
+#         related_name="product_category",
+#         verbose_name="Категория товара"
+#     )
+#     created_at = models.DateTimeField(
+#         auto_now_add=True,
+#         verbose_name="Дата создание"
+#     )
+#     price = models.IntegerField(
+#         verbose_name="Цена"
+#     )
 
-    class Meta:
-        verbose_name = "Изображение Продукт"
-        verbose_name_plural = "Изображение Продукты"
+#     def __str__(self):
+#         return self.name
+    
+#     class Meta:
+#         verbose_name = "Продукт"
+#         verbose_name_plural = "Продукты"
+
+# class ProductImage(models.Model):
+#     image = models.ImageField(
+#         upload_to="product",
+#         verbose_name="Фото продукта"
+#     )
+#     product = models.ForeignKey(
+#         Product,
+#         on_delete=models.CASCADE,
+#         related_name="product_image",
+#         verbose_name="Изображение продукта"
+#     )
+
+#     class Meta:
+#         verbose_name = "Изображение Продукт"
+#         verbose_name_plural = "Изображение Продукты"
